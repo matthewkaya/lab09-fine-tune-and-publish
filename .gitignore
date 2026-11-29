@@ -1,0 +1,35 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.conda/
+
+# Local models and Hugging Face caches
+/model/
+/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+.cache/
+.huggingface/
+huggingface_cache/
+hf_cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.netrc
+.pypirc
+credentials.json
+credentials/
+*.pem
+*.key
