@@ -18,12 +18,21 @@ The PyTorch dependency uses the CPU wheel index.
 ```bash
 conda env create --file environment.yml
 conda activate lab09-fine-tune-and-publish
-python prepare.py
+```
+
+To create `model/` in a fresh clone, download the exact published checkpoint
+used for the 40-message evaluation. Then start the local demo.
+
+```bash
+huggingface-cli download mmatthewkaya/lakeshore-ticket-sorter \
+  --revision fea02c12bd9859c08d67d67866835d5e7d62675e \
+  --local-dir model
 python app.py
 ```
 
-The app loads the saved checkpoint in `model/` by default. To load the public
-checkpoint from Hugging Face instead, run:
+The downloaded directory contains the weights, tokenizer, configuration, model
+card, and license. Set `MODEL` to the Hub ID to load the public checkpoint
+directly.
 
 ```bash
 MODEL=mmatthewkaya/lakeshore-ticket-sorter python app.py
@@ -31,13 +40,16 @@ MODEL=mmatthewkaya/lakeshore-ticket-sorter python app.py
 
 A local checkpoint directory also works in `MODEL`.
 
-To reproduce the validation experiments, cache the pinned checkpoint and run:
+Run `python prepare.py` to display the split and sampling diagnostics. To
+reproduce the validation experiments, cache the pinned base checkpoint and run
+the grid in a new temporary directory.
 
 ```bash
 huggingface-cli download distilbert/distilbert-base-uncased \
   --revision 12040accade4e8a0f71eabdb258fecc2e7e948be \
   --include config.json model.safetensors tokenizer.json tokenizer_config.json vocab.txt
-python run_experiments.py --reports-dir /tmp/lakeshore-validation
+validation_dir="$(mktemp -d)"
+python run_experiments.py --reports-dir "$validation_dir"
 ```
 
 ## Data and split
@@ -98,7 +110,7 @@ See [selection.json](reports/selection.json) and [final.json](reports/final.json
 for the locked hyperparameters, replayed validation scores, and per-class test
 metrics.
 
-## Evaluation on my 40 messages
+## Your own 40 messages
 
 I wrote 40 support messages, ten per queue, and held them out from training
 and model selection. The published model classified **38/40 correctly
