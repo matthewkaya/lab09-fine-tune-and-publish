@@ -1,0 +1,542 @@
+{
+  "selection": {
+    "split_seed": 2026,
+    "results_sha256": "ceb1519947cac8a474e9cb3c06d28e6e9967ab6786c54e567d46b92efde3b32f",
+    "rationale": "Select the strongest baseline and fine-tuned method using mean validation accuracy across seeds, with mean macro F1 as a tie-breaker. Use prespecified seed 2026 for every model.",
+    "models": {
+      "majority": {
+        "training_size": 300,
+        "seed": 2026,
+        "hyperparameters": {
+          "strategy": "most_frequent"
+        },
+        "validation_accuracy": 0.2916666666666667,
+        "validation_macro_f1": 0.11290322580645161,
+        "mean_validation_accuracy": 0.2916666666666667,
+        "min_validation_accuracy": 0.2916666666666667,
+        "max_validation_accuracy": 0.2916666666666667,
+        "epoch_metrics": []
+      },
+      "tfidf_logistic": {
+        "training_size": 300,
+        "seed": 2026,
+        "hyperparameters": {
+          "C": 1.0,
+          "lowercase": true,
+          "max_iter": 1000,
+          "min_df": 1,
+          "ngram_range": [
+            1,
+            2
+          ],
+          "random_state": 2026,
+          "sublinear_tf": true
+        },
+        "validation_accuracy": 0.8458333333333333,
+        "validation_macro_f1": 0.8525094029000436,
+        "mean_validation_accuracy": 0.8694444444444445,
+        "min_validation_accuracy": 0.8458333333333333,
+        "max_validation_accuracy": 0.8875,
+        "epoch_metrics": []
+      },
+      "distilbert_full": {
+        "training_size": 300,
+        "seed": 2026,
+        "hyperparameters": {
+          "batch_size": 16,
+          "cpu_threads": 2,
+          "encoder_frozen": false,
+          "epochs": 3,
+          "learning_rate": 2e-05,
+          "max_length": 128,
+          "model": "distilbert/distilbert-base-uncased",
+          "optimizer": "AdamW",
+          "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+        },
+        "validation_accuracy": 0.9041666666666667,
+        "validation_macro_f1": 0.9104789937326998,
+        "mean_validation_accuracy": 0.9097222222222223,
+        "min_validation_accuracy": 0.9,
+        "max_validation_accuracy": 0.925,
+        "epoch_metrics": [
+          {
+            "epoch": 1,
+            "training_loss": 1.335235915184021,
+            "validation_accuracy": 0.3541666666666667,
+            "validation_macro_f1": 0.2545322401147513
+          },
+          {
+            "epoch": 2,
+            "training_loss": 1.0424143799146017,
+            "validation_accuracy": 0.8541666666666666,
+            "validation_macro_f1": 0.8571948710948348
+          },
+          {
+            "epoch": 3,
+            "training_loss": 0.5853309396902721,
+            "validation_accuracy": 0.9041666666666667,
+            "validation_macro_f1": 0.9104789937326998
+          }
+        ]
+      }
+    }
+  },
+  "label_order": [
+    "account",
+    "bike_fault",
+    "billing",
+    "station"
+  ],
+  "test_records": 240,
+  "validation": {
+    "majority": {
+      "accuracy": 0.2916666666666667,
+      "macro_f1": 0.11290322580645161,
+      "per_class": {
+        "account": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.2916666666666667,
+          "recall": 1.0,
+          "f1-score": 0.45161290322580644,
+          "support": 70.0
+        },
+        "billing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 55.0
+        },
+        "station": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          49,
+          0,
+          0
+        ],
+        [
+          0,
+          70,
+          0,
+          0
+        ],
+        [
+          0,
+          55,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          0,
+          0
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 20,
+          "accuracy": 0.45,
+          "macro_f1": 0.15517241379310345
+        },
+        "unseen_in_training_sample": {
+          "records": 220,
+          "accuracy": 0.2772727272727273,
+          "macro_f1": 0.10854092526690391
+        }
+      }
+    },
+    "tfidf_logistic": {
+      "accuracy": 0.8458333333333333,
+      "macro_f1": 0.8525094029000436,
+      "per_class": {
+        "account": {
+          "precision": 0.9318181818181818,
+          "recall": 0.8367346938775511,
+          "f1-score": 0.8817204301075269,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.8055555555555556,
+          "recall": 0.8285714285714286,
+          "f1-score": 0.8169014084507042,
+          "support": 70.0
+        },
+        "billing": {
+          "precision": 0.9411764705882353,
+          "recall": 0.8727272727272727,
+          "f1-score": 0.9056603773584906,
+          "support": 55.0
+        },
+        "station": {
+          "precision": 0.7671232876712328,
+          "recall": 0.8484848484848485,
+          "f1-score": 0.8057553956834532,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          41,
+          2,
+          0,
+          6
+        ],
+        [
+          0,
+          58,
+          3,
+          9
+        ],
+        [
+          1,
+          4,
+          48,
+          2
+        ],
+        [
+          2,
+          8,
+          0,
+          56
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 20,
+          "accuracy": 0.85,
+          "macro_f1": 0.8281512605042016
+        },
+        "unseen_in_training_sample": {
+          "records": 220,
+          "accuracy": 0.8454545454545455,
+          "macro_f1": 0.8524370208105149
+        }
+      }
+    },
+    "distilbert_full": {
+      "accuracy": 0.9041666666666667,
+      "macro_f1": 0.9104789937326998,
+      "per_class": {
+        "account": {
+          "precision": 1.0,
+          "recall": 0.8775510204081632,
+          "f1-score": 0.9347826086956522,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.8857142857142857,
+          "recall": 0.8857142857142857,
+          "f1-score": 0.8857142857142857,
+          "support": 70.0
+        },
+        "billing": {
+          "precision": 1.0,
+          "recall": 0.9272727272727272,
+          "f1-score": 0.9622641509433962,
+          "support": 55.0
+        },
+        "station": {
+          "precision": 0.8026315789473685,
+          "recall": 0.9242424242424242,
+          "f1-score": 0.8591549295774648,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          43,
+          1,
+          0,
+          5
+        ],
+        [
+          0,
+          62,
+          0,
+          8
+        ],
+        [
+          0,
+          2,
+          51,
+          2
+        ],
+        [
+          0,
+          5,
+          0,
+          61
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 20,
+          "accuracy": 0.85,
+          "macro_f1": 0.8388888888888889
+        },
+        "unseen_in_training_sample": {
+          "records": 220,
+          "accuracy": 0.9090909090909091,
+          "macro_f1": 0.9160281181644989
+        }
+      }
+    }
+  },
+  "validation_epoch_history": [
+    {
+      "epoch": 1,
+      "training_loss": 1.335235915184021,
+      "validation_accuracy": 0.3541666666666667,
+      "validation_macro_f1": 0.2545322401147513
+    },
+    {
+      "epoch": 2,
+      "training_loss": 1.0424143799146017,
+      "validation_accuracy": 0.8541666666666666,
+      "validation_macro_f1": 0.8571948710948348
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.5853309396902721,
+      "validation_accuracy": 0.9041666666666667,
+      "validation_macro_f1": 0.9104789937326998
+    }
+  ],
+  "test": {
+    "majority": {
+      "accuracy": 0.2875,
+      "macro_f1": 0.11165048543689321,
+      "per_class": {
+        "account": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.2875,
+          "recall": 1.0,
+          "f1-score": 0.44660194174757284,
+          "support": 69.0
+        },
+        "billing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 56.0
+        },
+        "station": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          49,
+          0,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          0
+        ],
+        [
+          0,
+          56,
+          0,
+          0
+        ],
+        [
+          0,
+          66,
+          0,
+          0
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 26,
+          "accuracy": 0.3076923076923077,
+          "macro_f1": 0.11764705882352941
+        },
+        "unseen_in_training_sample": {
+          "records": 214,
+          "accuracy": 0.2850467289719626,
+          "macro_f1": 0.11090909090909092
+        }
+      }
+    },
+    "tfidf_logistic": {
+      "accuracy": 0.85,
+      "macro_f1": 0.8495559492792542,
+      "per_class": {
+        "account": {
+          "precision": 0.8636363636363636,
+          "recall": 0.7755102040816326,
+          "f1-score": 0.8172043010752689,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.9076923076923077,
+          "recall": 0.855072463768116,
+          "f1-score": 0.8805970149253731,
+          "support": 69.0
+        },
+        "billing": {
+          "precision": 0.9215686274509803,
+          "recall": 0.8392857142857143,
+          "f1-score": 0.8785046728971962,
+          "support": 56.0
+        },
+        "station": {
+          "precision": 0.75,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.821917808219178,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          38,
+          3,
+          1,
+          7
+        ],
+        [
+          1,
+          59,
+          2,
+          7
+        ],
+        [
+          3,
+          0,
+          47,
+          6
+        ],
+        [
+          2,
+          3,
+          1,
+          60
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 26,
+          "accuracy": 0.7692307692307693,
+          "macro_f1": 0.6964285714285714
+        },
+        "unseen_in_training_sample": {
+          "records": 214,
+          "accuracy": 0.8598130841121495,
+          "macro_f1": 0.8551989129799741
+        }
+      }
+    },
+    "distilbert_full": {
+      "accuracy": 0.8875,
+      "macro_f1": 0.8923684240681112,
+      "per_class": {
+        "account": {
+          "precision": 0.9761904761904762,
+          "recall": 0.8367346938775511,
+          "f1-score": 0.9010989010989011,
+          "support": 49.0
+        },
+        "bike_fault": {
+          "precision": 0.9117647058823529,
+          "recall": 0.8985507246376812,
+          "f1-score": 0.9051094890510949,
+          "support": 69.0
+        },
+        "billing": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 56.0
+        },
+        "station": {
+          "precision": 0.7530864197530864,
+          "recall": 0.9242424242424242,
+          "f1-score": 0.8299319727891157,
+          "support": 66.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          41,
+          1,
+          0,
+          7
+        ],
+        [
+          0,
+          62,
+          0,
+          7
+        ],
+        [
+          0,
+          1,
+          49,
+          6
+        ],
+        [
+          1,
+          4,
+          0,
+          61
+        ]
+      ],
+      "exact_text_overlap": {
+        "seen_in_training_sample": {
+          "records": 26,
+          "accuracy": 0.7692307692307693,
+          "macro_f1": 0.6993421052631579
+        },
+        "unseen_in_training_sample": {
+          "records": 214,
+          "accuracy": 0.9018691588785047,
+          "macro_f1": 0.904399862336188
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "distinct_text_overlap": {
+      "training_validation": 45,
+      "training_test": 53,
+      "validation_test": 14,
+      "sample_validation": 19,
+      "sample_test": 24
+    },
+    "distinct_texts_with_conflicting_labels": 28,
+    "records_with_conflicting_text": {
+      "training": 37,
+      "validation": 11,
+      "test": 18
+    }
+  },
+  "student_messages": {
+    "status": "pending",
+    "reason": "data/own_messages.csv is missing"
+  }
+}

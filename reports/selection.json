@@ -1,0 +1,82 @@
+{
+  "split_seed": 2026,
+  "results_sha256": "ceb1519947cac8a474e9cb3c06d28e6e9967ab6786c54e567d46b92efde3b32f",
+  "rationale": "Select the strongest baseline and fine-tuned method using mean validation accuracy across seeds, with mean macro F1 as a tie-breaker. Use prespecified seed 2026 for every model.",
+  "models": {
+    "majority": {
+      "training_size": 300,
+      "seed": 2026,
+      "hyperparameters": {
+        "strategy": "most_frequent"
+      },
+      "validation_accuracy": 0.2916666666666667,
+      "validation_macro_f1": 0.11290322580645161,
+      "mean_validation_accuracy": 0.2916666666666667,
+      "min_validation_accuracy": 0.2916666666666667,
+      "max_validation_accuracy": 0.2916666666666667,
+      "epoch_metrics": []
+    },
+    "tfidf_logistic": {
+      "training_size": 300,
+      "seed": 2026,
+      "hyperparameters": {
+        "C": 1.0,
+        "lowercase": true,
+        "max_iter": 1000,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "random_state": 2026,
+        "sublinear_tf": true
+      },
+      "validation_accuracy": 0.8458333333333333,
+      "validation_macro_f1": 0.8525094029000436,
+      "mean_validation_accuracy": 0.8694444444444445,
+      "min_validation_accuracy": 0.8458333333333333,
+      "max_validation_accuracy": 0.8875,
+      "epoch_metrics": []
+    },
+    "distilbert_full": {
+      "training_size": 300,
+      "seed": 2026,
+      "hyperparameters": {
+        "batch_size": 16,
+        "cpu_threads": 2,
+        "encoder_frozen": false,
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "max_length": 128,
+        "model": "distilbert/distilbert-base-uncased",
+        "optimizer": "AdamW",
+        "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+      },
+      "validation_accuracy": 0.9041666666666667,
+      "validation_macro_f1": 0.9104789937326998,
+      "mean_validation_accuracy": 0.9097222222222223,
+      "min_validation_accuracy": 0.9,
+      "max_validation_accuracy": 0.925,
+      "epoch_metrics": [
+        {
+          "epoch": 1,
+          "training_loss": 1.335235915184021,
+          "validation_accuracy": 0.3541666666666667,
+          "validation_macro_f1": 0.2545322401147513
+        },
+        {
+          "epoch": 2,
+          "training_loss": 1.0424143799146017,
+          "validation_accuracy": 0.8541666666666666,
+          "validation_macro_f1": 0.8571948710948348
+        },
+        {
+          "epoch": 3,
+          "training_loss": 0.5853309396902721,
+          "validation_accuracy": 0.9041666666666667,
+          "validation_macro_f1": 0.9104789937326998
+        }
+      ]
+    }
+  }
+}
