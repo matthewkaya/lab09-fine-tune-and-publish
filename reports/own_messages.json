@@ -1,0 +1,75 @@
+{
+  "status": "evaluated",
+  "records": 40,
+  "model_id": "mmatthewkaya/lakeshore-ticket-sorter",
+  "model_revision": "fea02c12bd9859c08d67d67866835d5e7d62675e",
+  "dataset_sha256": "a6649a0d03f1a2346af2b9695148e6c8e8928ad6bda54ddaf320a3a2d0970631",
+  "label_order": [
+    "account",
+    "bike_fault",
+    "billing",
+    "station"
+  ],
+  "label_counts": {
+    "account": 10,
+    "bike_fault": 10,
+    "billing": 10,
+    "station": 10
+  },
+  "metrics": {
+    "accuracy": 0.95,
+    "macro_f1": 0.95
+  },
+  "per_class": {
+    "account": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "bike_fault": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 10.0
+    },
+    "billing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "station": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 10.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      9
+    ]
+  ]
+}

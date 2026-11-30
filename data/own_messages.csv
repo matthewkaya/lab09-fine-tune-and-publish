@@ -1,0 +1,41 @@
+text,label
+Why did you take $18 from my card for a ten minute ride?,billing
+Charged twice yesterday.,billing
+My refund still hasnt arrived.,billing
+The receipt shows a trip I never took.,billing
+Can you send an itemized invoice for October?,billing
+I used a promo code but paid the regular price.,billing
+There is a pending deposit on my credit card from last weekend. When will it disappear?,billing
+"Hey, whats this extra $5 fee for?",billing
+"I ended my ride before the free period expired, but my bank statement shows an additional charge.",billing
+Need my money back for an unused day pass.,billing
+The left pedal keeps slipping under my foot.,bike_fault
+Rear brake doesnt work.,bike_fault
+Bike 704 has a loose handlebar.,bike_fault
+The electric assist cuts out whenever I go uphill.,bike_fault
+I heard a grinding noise from the front wheel during my ride.,bike_fault
+Flat tyre near the library.,bike_fault
+The seat drops down even after I tighten the lever.,bike_fault
+Hey the chain came off again!,bike_fault
+I stopped riding because the front wheel was wobbling badly at low speed.,bike_fault
+The gear shifter is stuck in third gear.,bike_fault
+No bikes available outside the community centre.,station
+All docks are full at the waterfront.,station
+The map sends me to an empty parking lot instead of a docking station.,station
+Is the King Street station closed for construction?,station
+Cant return my bike at dock 12.,station
+Could you add a pickup location near the hospital?,station
+The station display is blank and none of the docking lights are on.,station
+"Hey, where is the closest place to drop this bike off?",station
+"I walked to two pickup locations shown as open, but both were fenced off.",station
+The app is missing the station beside the train terminal.,station
+I forgot my password and the reset link expired.,account
+Please change the email on my profile.,account
+My verification code never came through.,account
+Cant log in after switching phones.,account
+How do I delete my membership profile?,account
+My account is locked after several login attempts.,account
+I registered with an old phone number and no longer have access to it.,account
+Hey can I update my profile name?,account
+I want to stop my annual membership from renewing next month.,account
+The registration form keeps rejecting my username.,account
